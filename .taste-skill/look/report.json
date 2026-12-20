@@ -1,0 +1,336 @@
+{
+ "format": "taste-look/1",
+ "kind": "dashboard",
+ "views": [
+  {
+   "height": 900,
+   "width": 1440,
+   "reduced": false,
+   "scroll": 0,
+   "firstBytes": 369497,
+   "samples": 39,
+   "shape": {
+    "heading": [
+     4,
+     17,
+     20,
+     6
+    ],
+    "media": [
+     0,
+     0,
+     100,
+     100
+    ],
+    "action": [
+     8,
+     53,
+     16,
+     4
+    ],
+    "rhythm": [],
+    "tones": [
+     29,
+     29,
+     29,
+     29,
+     30,
+     27,
+     27,
+     29,
+     27,
+     27,
+     27,
+     28,
+     25,
+     27,
+     27,
+     25,
+     26,
+     29,
+     27,
+     27,
+     28,
+     29,
+     27,
+     27
+    ],
+    "accent": null
+   },
+   "controls": 28,
+   "findings": [
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "main:nth-of-type(1) > aside:nth-of-type(1) > div:nth-of-type(4) > button:nth-of-type(2)",
+     "what": "Computed colors give 3.65:1 against the nearest solid surface. Inspect actual pixels, aim for 4.5:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(3) > div:nth-of-type(1) > button:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Computed colors give 3.65:1 against the nearest solid surface. Inspect actual pixels, aim for 4.5:1."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "header:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "main:nth-of-type(1) > div:nth-of-type(3) > nav:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "#root > main:nth-of-type(1) > footer:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    }
+   ],
+   "counts": {
+    "contrast": 2,
+    "image-text": 3
+   },
+   "inspectMs": 12491,
+   "image": "desktop.jpg",
+   "frames": [
+    0
+   ],
+   "elapsedMs": 19578
+  },
+  {
+   "height": 844,
+   "width": 390,
+   "reduced": false,
+   "scroll": 0,
+   "firstBytes": 149168,
+   "samples": 23,
+   "shape": {
+    "heading": [
+     7,
+     60,
+     86,
+     2
+    ],
+    "media": null,
+    "action": [
+     23,
+     80,
+     70,
+     5
+    ],
+    "rhythm": []
+   },
+   "controls": 22,
+   "findings": [
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "main:nth-of-type(1) > div:nth-of-type(3) > nav:nth-of-type(1) > button:nth-of-type(6)",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "main:nth-of-type(1) > aside:nth-of-type(1) > div:nth-of-type(4) > button:nth-of-type(2)",
+     "what": "Computed colors give 3.65:1 against the nearest solid surface. Inspect actual pixels, aim for 4.5:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(3) > div:nth-of-type(1) > button:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Computed colors give 3.65:1 against the nearest solid surface. Inspect actual pixels, aim for 4.5:1."
+    }
+   ],
+   "counts": {
+    "touch": 1,
+    "contrast": 2
+   },
+   "inspectMs": 6564,
+   "image": "phone.jpg",
+   "frames": [
+    0
+   ],
+   "elapsedMs": 6683
+  },
+  {
+   "height": 768,
+   "width": 1024,
+   "reduced": false,
+   "scroll": 0,
+   "firstBytes": 57829,
+   "samples": 30,
+   "shape": {
+    "heading": [
+     5,
+     20,
+     26,
+     6
+    ],
+    "media": null,
+    "action": [
+     11,
+     61,
+     19,
+     5
+    ],
+    "rhythm": []
+   },
+   "controls": 23,
+   "findings": [
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "main:nth-of-type(1) > aside:nth-of-type(1) > div:nth-of-type(4) > button:nth-of-type(2)",
+     "what": "Computed colors give 3.65:1 against the nearest solid surface. Inspect actual pixels, aim for 4.5:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(3) > div:nth-of-type(1) > button:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Computed colors give 3.65:1 against the nearest solid surface. Inspect actual pixels, aim for 4.5:1."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "header:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "#root > main:nth-of-type(1) > footer:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    }
+   ],
+   "counts": {
+    "contrast": 2,
+    "image-text": 2
+   },
+   "inspectMs": 611,
+   "image": "1024x768.jpg",
+   "elapsedMs": 775
+  },
+  {
+   "height": 1024,
+   "width": 768,
+   "reduced": false,
+   "scroll": 0,
+   "firstBytes": 415137,
+   "samples": 24,
+   "shape": {
+    "heading": [
+     4,
+     72,
+     93,
+     2
+    ],
+    "media": null,
+    "action": [
+     12,
+     83,
+     85,
+     4
+    ],
+    "rhythm": []
+   },
+   "controls": 22,
+   "findings": [
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "main:nth-of-type(1) > aside:nth-of-type(1) > div:nth-of-type(4) > button:nth-of-type(2)",
+     "what": "Computed colors give 3.65:1 against the nearest solid surface. Inspect actual pixels, aim for 4.5:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(3) > div:nth-of-type(1) > button:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Computed colors give 3.65:1 against the nearest solid surface. Inspect actual pixels, aim for 4.5:1."
+    }
+   ],
+   "counts": {
+    "contrast": 2
+   },
+   "inspectMs": 7814,
+   "image": "768x1024.jpg",
+   "elapsedMs": 7896
+  },
+  {
+   "height": 720,
+   "width": 320,
+   "reduced": true,
+   "scroll": 0,
+   "firstBytes": 57829,
+   "samples": 21,
+   "shape": {
+    "heading": [
+     8,
+     55,
+     83,
+     3
+    ],
+    "media": null,
+    "action": [
+     55,
+     2,
+     41,
+     5
+    ],
+    "rhythm": []
+   },
+   "controls": 22,
+   "findings": [
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "main:nth-of-type(1) > div:nth-of-type(3) > nav:nth-of-type(1) > button:nth-of-type(6)",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "main:nth-of-type(1) > aside:nth-of-type(1) > div:nth-of-type(4) > button:nth-of-type(2)",
+     "what": "Computed colors give 3.65:1 against the nearest solid surface. Inspect actual pixels, aim for 4.5:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(3) > div:nth-of-type(1) > button:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Computed colors give 3.65:1 against the nearest solid surface. Inspect actual pixels, aim for 4.5:1."
+    }
+   ],
+   "counts": {
+    "touch": 1,
+    "contrast": 2
+   },
+   "inspectMs": 268,
+   "image": "320x720.jpg",
+   "reflow": [
+    {
+     "standard": 16,
+     "root": 16,
+     "extra": 0
+    },
+    {
+     "standard": 20,
+     "root": 20,
+     "extra": 0
+    },
+    {
+     "standard": 32,
+     "root": 32,
+     "extra": 0
+    }
+   ],
+   "elapsedMs": 6578
+  }
+ ],
+ "readyMs": 1039,
+ "sampledMs": 42551,
+ "elapsedMs": 45176,
+ "overview": "overview.jpg"
+}

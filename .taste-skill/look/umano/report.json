@@ -1,0 +1,1069 @@
+{
+ "format": "taste-look/1",
+ "kind": "site",
+ "views": [
+  {
+   "height": 900,
+   "width": 1440,
+   "reduced": false,
+   "scroll": 12628,
+   "firstBytes": 502371,
+   "samples": 155,
+   "shape": {
+    "type": [
+     74,
+     700,
+     104,
+     -28
+    ],
+    "fill": [
+     10,
+     13,
+     18
+    ],
+    "bands": [
+     3060,
+     3660,
+     6649,
+     11260,
+     12160
+    ],
+    "menu": [
+     [
+      31,
+      5,
+      5,
+      2
+     ],
+     [
+      38,
+      4,
+      7,
+      4
+     ],
+     [
+      46,
+      4,
+      8,
+      4
+     ],
+     [
+      55,
+      4,
+      5,
+      4
+     ],
+     [
+      61,
+      3,
+      9,
+      4
+     ]
+    ],
+    "heading": [
+     7,
+     30,
+     40,
+     26
+    ],
+    "media": null,
+    "action": [
+     7,
+     71,
+     13,
+     5
+    ],
+    "rhythm": [],
+    "tones": [
+     16,
+     17,
+     19,
+     18,
+     17,
+     16,
+     14,
+     13,
+     15,
+     17,
+     30,
+     17,
+     13,
+     13,
+     15,
+     17,
+     31,
+     17,
+     15,
+     15,
+     15,
+     16,
+     23,
+     15
+    ],
+    "accent": 1
+   },
+   "controls": 53,
+   "findings": [
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Covered control? Check stacking and pointer events."
+    },
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > button:nth-of-type(1)",
+     "what": "Covered control? Check stacking and pointer events."
+    },
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > button:nth-of-type(1)",
+     "what": "Covered control? Check stacking and pointer events."
+    },
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1)",
+     "what": "Covered control? Check stacking and pointer events."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1) > span:nth-of-type(5)",
+     "what": "Computed colors give 1.27:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1) > span:nth-of-type(6)",
+     "what": "Computed colors give 1.27:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1) > span:nth-of-type(7)",
+     "what": "Computed colors give 1.27:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1) > span:nth-of-type(8)",
+     "what": "Computed colors give 1.27:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#trust > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#questions > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "4 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#ready > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "depth",
+     "where": "page",
+     "what": "Fewer than eight likely sections. Count each form, gallery or comparison once. Exclude credits. Which question is unanswered?"
+    },
+    {
+     "level": "fix",
+     "code": "exception",
+     "where": "browser",
+     "what": "Uncaught script error at line 8. Inspect the browser console."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "ink",
+     "where": "scroll 1889px, near 183, 531px",
+     "what": "Part of a heading nearly disappears. Check the background and overlays."
+    },
+    {
+     "level": "review",
+     "code": "ink",
+     "where": "scroll 2518px, near 183, 531px",
+     "what": "Part of a heading nearly disappears. Check the background and overlays."
+    },
+    {
+     "level": "review",
+     "code": "ink",
+     "where": "scroll 3148px, near 825, 821px",
+     "what": "Part of a heading nearly disappears. Check the background and overlays."
+    }
+   ],
+   "counts": {
+    "covered": 4,
+    "contrast": 50,
+    "headline": 4,
+    "serif": 15,
+    "eyebrow": 4,
+    "depth": 1,
+    "image-text": 1
+   },
+   "inspectMs": 2381,
+   "image": "desktop.jpg",
+   "frames": [
+    0,
+    630,
+    1259,
+    1889,
+    2518,
+    3148,
+    3778,
+    4407,
+    5037,
+    5666,
+    6296,
+    6926,
+    7555,
+    8185,
+    8814,
+    9444,
+    10074,
+    10703,
+    11333,
+    11962,
+    12628
+   ],
+   "elapsedMs": 28870
+  },
+  {
+   "height": 844,
+   "width": 390,
+   "reduced": false,
+   "scroll": 6754,
+   "firstBytes": 685925,
+   "samples": 149,
+   "shape": {
+    "type": [
+     44,
+     700,
+     104,
+     -28
+    ],
+    "fill": [
+     10,
+     13,
+     18
+    ],
+    "bands": [
+     0,
+     1250,
+     2200,
+     3311,
+     4310,
+     5154
+    ],
+    "heading": [
+     5,
+     14,
+     87,
+     16
+    ],
+    "media": null,
+    "action": [
+     5,
+     49,
+     49,
+     6
+    ],
+    "rhythm": []
+   },
+   "controls": 55,
+   "findings": [
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "#chapter-search-origin",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "#chapter-search-dest",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "#chapter-search-pax",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(6) > span:nth-of-type(1)",
+     "what": "Computed colors give 2.87:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(6) > span:nth-of-type(2)",
+     "what": "Computed colors give 2.87:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(6) > span:nth-of-type(3)",
+     "what": "Computed colors give 2.87:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(6) > span:nth-of-type(4)",
+     "what": "Computed colors give 2.87:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#trust > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#questions > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "div:nth-of-type(1) > article:nth-of-type(4) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "depth",
+     "where": "page",
+     "what": "Fewer than eight likely sections. Count each form, gallery or comparison once. Exclude credits. Which question is unanswered?"
+    },
+    {
+     "level": "fix",
+     "code": "exception",
+     "where": "browser",
+     "what": "Uncaught script error at line 8. Inspect the browser console."
+    }
+   ],
+   "counts": {
+    "touch": 5,
+    "contrast": 17,
+    "headline": 6,
+    "serif": 9,
+    "eyebrow": 4,
+    "depth": 1
+   },
+   "inspectMs": 747,
+   "image": "phone.jpg",
+   "frames": [
+    0,
+    614,
+    1228,
+    1842,
+    2456,
+    3070,
+    3684,
+    4298,
+    4912,
+    5526,
+    6140,
+    6754
+   ],
+   "elapsedMs": 8326
+  },
+  {
+   "height": 768,
+   "width": 1024,
+   "reduced": false,
+   "scroll": 11536,
+   "firstBytes": 685925,
+   "samples": 153,
+   "shape": {
+    "type": [
+     53,
+     700,
+     104,
+     -28
+    ],
+    "fill": [
+     10,
+     13,
+     18
+    ],
+    "menu": [
+     [
+      23,
+      5,
+      8,
+      2
+     ],
+     [
+      33,
+      4,
+      10,
+      4
+     ],
+     [
+      44,
+      4,
+      11,
+      4
+     ],
+     [
+      57,
+      4,
+      7,
+      4
+     ],
+     [
+      66,
+      4,
+      12,
+      5
+     ]
+    ],
+    "heading": [
+     5,
+     32,
+     40,
+     22
+    ],
+    "media": null,
+    "action": [
+     5,
+     70,
+     19,
+     6
+    ],
+    "rhythm": []
+   },
+   "controls": 51,
+   "findings": [
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Covered control? Check stacking and pointer events."
+    },
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > button:nth-of-type(1)",
+     "what": "Covered control? Check stacking and pointer events."
+    },
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > button:nth-of-type(1)",
+     "what": "Covered control? Check stacking and pointer events."
+    },
+    {
+     "level": "review",
+     "code": "covered",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1)",
+     "what": "Covered control? Check stacking and pointer events."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1) > span:nth-of-type(5)",
+     "what": "Computed colors give 1.27:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1) > span:nth-of-type(6)",
+     "what": "Computed colors give 1.27:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1) > span:nth-of-type(7)",
+     "what": "Computed colors give 1.27:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1) > span:nth-of-type(8)",
+     "what": "Computed colors give 1.27:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#trust > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#questions > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#ready > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    }
+   ],
+   "counts": {
+    "covered": 4,
+    "contrast": 50,
+    "headline": 4,
+    "serif": 15,
+    "eyebrow": 4
+   },
+   "inspectMs": 1131,
+   "image": "1024x768.jpg",
+   "elapsedMs": 1191
+  },
+  {
+   "height": 1024,
+   "width": 768,
+   "reduced": false,
+   "scroll": 6140,
+   "firstBytes": 685925,
+   "samples": 151,
+   "shape": {
+    "type": [
+     44,
+     700,
+     104,
+     -28
+    ],
+    "fill": [
+     10,
+     13,
+     18
+    ],
+    "menu": [
+     [
+      14,
+      4,
+      10,
+      2
+     ],
+     [
+      27,
+      3,
+      13,
+      3
+     ],
+     [
+      42,
+      3,
+      14,
+      3
+     ],
+     [
+      59,
+      3,
+      9,
+      3
+     ],
+     [
+      71,
+      3,
+      16,
+      4
+     ]
+    ],
+    "heading": [
+     5,
+     12,
+     44,
+     13
+    ],
+    "media": null,
+    "action": [
+     5,
+     38,
+     25,
+     5
+    ],
+    "rhythm": []
+   },
+   "controls": 57,
+   "findings": [
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(6) > span:nth-of-type(1)",
+     "what": "Computed colors give 2.87:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(6) > span:nth-of-type(2)",
+     "what": "Computed colors give 2.87:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(6) > span:nth-of-type(3)",
+     "what": "Computed colors give 2.87:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(6) > span:nth-of-type(4)",
+     "what": "Computed colors give 2.87:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#trust > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#questions > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#ready > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    }
+   ],
+   "counts": {
+    "contrast": 17,
+    "headline": 4,
+    "serif": 9,
+    "eyebrow": 4
+   },
+   "inspectMs": 467,
+   "image": "768x1024.jpg",
+   "elapsedMs": 534
+  },
+  {
+   "height": 720,
+   "width": 320,
+   "reduced": true,
+   "scroll": 7181,
+   "firstBytes": 685925,
+   "samples": 149,
+   "shape": {
+    "type": [
+     44,
+     700,
+     104,
+     -28
+    ],
+    "fill": [
+     10,
+     13,
+     18
+    ],
+    "heading": [
+     6,
+     17,
+     88,
+     25
+    ],
+    "media": null,
+    "action": [
+     6,
+     67,
+     59,
+     7
+    ],
+    "rhythm": []
+   },
+   "controls": 55,
+   "findings": [
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "#chapter-search-origin",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "#chapter-search-dest",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "#chapter-search-pax",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(6) > span:nth-of-type(1)",
+     "what": "Computed colors give 2.87:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(6) > span:nth-of-type(2)",
+     "what": "Computed colors give 2.87:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(6) > span:nth-of-type(3)",
+     "what": "Computed colors give 2.87:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(6) > span:nth-of-type(4)",
+     "what": "Computed colors give 2.87:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "4 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#trust > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#questions > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "#questions > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "serif",
+     "where": "div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "Keep this serif only if the brand or brief calls for it."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "4 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "4 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > article:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    }
+   ],
+   "counts": {
+    "touch": 5,
+    "contrast": 17,
+    "headline": 7,
+    "serif": 9,
+    "eyebrow": 4
+   },
+   "inspectMs": 542,
+   "image": "320x720.jpg",
+   "reflow": [
+    {
+     "standard": 16,
+     "root": 16,
+     "extra": 0
+    },
+    {
+     "standard": 20,
+     "root": 20,
+     "extra": 0
+    },
+    {
+     "standard": 32,
+     "root": 32,
+     "extra": 0
+    }
+   ],
+   "elapsedMs": 841
+  }
+ ],
+ "readyMs": 2087,
+ "sampledMs": 41851,
+ "elapsedMs": 43818,
+ "page": "page.jpg",
+ "overview": "overview.jpg"
+}

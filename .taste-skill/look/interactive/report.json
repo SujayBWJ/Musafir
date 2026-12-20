@@ -1,0 +1,630 @@
+{
+ "format": "taste-look/1",
+ "kind": "site",
+ "views": [
+  {
+   "height": 900,
+   "width": 1440,
+   "reduced": false,
+   "scroll": 7722,
+   "firstBytes": 460572,
+   "assetBytes": 460572,
+   "samples": 240,
+   "shape": {
+    "type": [
+     49,
+     700,
+     109,
+     -28
+    ],
+    "fill": [
+     26,
+     43,
+     51
+    ],
+    "heading": [
+     7,
+     14,
+     36,
+     18
+    ],
+    "media": [
+     47,
+     14,
+     46,
+     41
+    ],
+    "action": [
+     78,
+     67,
+     14,
+     7
+    ],
+    "rhythm": [
+     76,
+     317
+    ],
+    "tones": [
+     28,
+     27,
+     30,
+     29,
+     27,
+     29,
+     28,
+     28,
+     30,
+     26,
+     27,
+     29,
+     28,
+     29,
+     31,
+     30,
+     28,
+     27,
+     30,
+     30,
+     29,
+     29,
+     30,
+     30
+    ],
+    "accent": null
+   },
+   "controls": 104,
+   "findings": [
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#scene-beginning > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-check-in > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-baggage > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-security > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-lounge > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "step 4 div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Computed colors give 1.14:1 against the nearest solid surface. Inspect actual pixels, aim for 4.5:1."
+    },
+    {
+     "level": "review",
+     "code": "offline",
+     "where": "browser",
+     "what": "Blocked remote requests or writes during input. Use local data."
+    },
+    {
+     "level": "review",
+     "code": "network",
+     "where": "browser",
+     "what": "Stylesheet request failed. Check connectivity and the fallback."
+    }
+   ],
+   "counts": {
+    "headline": 1,
+    "eyebrow": 6
+   },
+   "inspectMs": 964,
+   "image": "desktop.jpg",
+   "frames": [
+    0
+   ],
+   "task": {
+    "steps": 6,
+    "completed": 6,
+    "checkpoints": [
+     2,
+     4,
+     6
+    ]
+   },
+   "elapsedMs": 3577
+  },
+  {
+   "height": 844,
+   "width": 390,
+   "reduced": false,
+   "scroll": 13502,
+   "firstBytes": 460572,
+   "assetBytes": 460572,
+   "samples": 239,
+   "shape": {
+    "type": [
+     32,
+     700,
+     109,
+     -28
+    ],
+    "fill": [
+     26,
+     43,
+     51
+    ],
+    "heading": [
+     5,
+     11,
+     90,
+     12
+    ],
+    "media": [
+     5,
+     56,
+     89,
+     23
+    ],
+    "action": [
+     5,
+     41,
+     55,
+     5
+    ],
+    "rhythm": [
+     124,
+     562
+    ]
+   },
+   "controls": 103,
+   "findings": [
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "#hero-search-origin",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "#hero-search-dest",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "#hero-search-pax",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "#footer-search-origin",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#scene-beginning > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-check-in > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-baggage > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-security > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-lounge > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#back-to-musafir > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "step 4 div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Computed colors give 1.14:1 against the nearest solid surface. Inspect actual pixels, aim for 4.5:1."
+    },
+    {
+     "level": "review",
+     "code": "offline",
+     "where": "browser",
+     "what": "Blocked remote requests or writes during input. Use local data."
+    },
+    {
+     "level": "review",
+     "code": "network",
+     "where": "browser",
+     "what": "Stylesheet request failed. Check connectivity and the fallback."
+    }
+   ],
+   "counts": {
+    "touch": 6,
+    "headline": 2,
+    "eyebrow": 6
+   },
+   "inspectMs": 910,
+   "image": "phone.jpg",
+   "frames": [
+    0
+   ],
+   "task": {
+    "steps": 6,
+    "completed": 6,
+    "checkpoints": [
+     2,
+     4,
+     6
+    ]
+   },
+   "elapsedMs": 3405
+  },
+  {
+   "height": 768,
+   "width": 1024,
+   "reduced": false,
+   "scroll": 7683,
+   "firstBytes": 460572,
+   "assetBytes": 460572,
+   "samples": 240,
+   "shape": {
+    "type": [
+     35,
+     700,
+     109,
+     -28
+    ],
+    "fill": [
+     26,
+     43,
+     51
+    ],
+    "heading": [
+     4,
+     14,
+     38,
+     15
+    ],
+    "media": [
+     47,
+     20,
+     49,
+     37
+    ],
+    "action": [
+     75,
+     76,
+     19,
+     8
+    ],
+    "rhythm": [
+     85,
+     351
+    ]
+   },
+   "controls": 104,
+   "findings": [
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#scene-beginning > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-check-in > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-baggage > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-security > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-lounge > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "offline",
+     "where": "browser",
+     "what": "Blocked remote requests or writes during input. Use local data."
+    },
+    {
+     "level": "review",
+     "code": "network",
+     "where": "browser",
+     "what": "Stylesheet request failed. Check connectivity and the fallback."
+    }
+   ],
+   "counts": {
+    "headline": 1,
+    "eyebrow": 6
+   },
+   "inspectMs": 921,
+   "image": "1024x768.jpg",
+   "elapsedMs": 1002
+  },
+  {
+   "height": 1024,
+   "width": 768,
+   "reduced": false,
+   "scroll": 11072,
+   "firstBytes": 460572,
+   "assetBytes": 460572,
+   "samples": 237,
+   "shape": {
+    "type": [
+     32,
+     700,
+     109,
+     -28
+    ],
+    "fill": [
+     26,
+     43,
+     51
+    ],
+    "heading": [
+     4,
+     10,
+     43,
+     10
+    ],
+    "media": [
+     4,
+     42,
+     93,
+     39
+    ],
+    "action": [
+     4,
+     36,
+     28,
+     4
+    ],
+    "rhythm": [
+     108,
+     316
+    ]
+   },
+   "controls": 104,
+   "findings": [
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#scene-beginning > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-check-in > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-baggage > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-security > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-lounge > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "offline",
+     "where": "browser",
+     "what": "Blocked remote requests or writes during input. Use local data."
+    },
+    {
+     "level": "review",
+     "code": "network",
+     "where": "browser",
+     "what": "Stylesheet request failed. Check connectivity and the fallback."
+    }
+   ],
+   "counts": {
+    "headline": 1,
+    "eyebrow": 6
+   },
+   "inspectMs": 906,
+   "image": "768x1024.jpg",
+   "elapsedMs": 997
+  },
+  {
+   "height": 720,
+   "width": 320,
+   "reduced": true,
+   "scroll": 15159,
+   "firstBytes": 460572,
+   "assetBytes": 460572,
+   "samples": 239,
+   "shape": {
+    "type": [
+     32,
+     700,
+     109,
+     -28
+    ],
+    "fill": [
+     26,
+     43,
+     51
+    ],
+    "heading": [
+     6,
+     12,
+     88,
+     15
+    ],
+    "media": [
+     7,
+     69,
+     87,
+     22
+    ],
+    "action": [
+     6,
+     52,
+     68,
+     6
+    ],
+    "rhythm": [
+     143,
+     753
+    ]
+   },
+   "controls": 103,
+   "findings": [
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "#hero-search-origin",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "#hero-search-dest",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "#hero-search-pax",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "#footer-search-origin",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#scene-beginning > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#heading-check-in",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-check-in > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#heading-baggage",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-baggage > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#heading-security",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-security > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#scene-lounge > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "offline",
+     "where": "browser",
+     "what": "Blocked remote requests or writes during input. Use local data."
+    },
+    {
+     "level": "review",
+     "code": "network",
+     "where": "browser",
+     "what": "Stylesheet request failed. Check connectivity and the fallback."
+    }
+   ],
+   "counts": {
+    "touch": 6,
+    "headline": 7,
+    "eyebrow": 6
+   },
+   "inspectMs": 853,
+   "image": "320x720.jpg",
+   "elapsedMs": 886
+  }
+ ],
+ "readyMs": 869,
+ "sampledMs": 12100,
+ "elapsedMs": 13254,
+ "overview": "overview.jpg",
+ "taskSheets": [
+  "story.jpg"
+ ]
+}
