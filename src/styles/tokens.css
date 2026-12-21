@@ -2,21 +2,21 @@
 
 :root {
   /* Core Signature Palette */
-  --emerald: #0d3b36;
-  --emerald-mid: #14544c;
-  --emerald-bright: #1c6e63;
-  --emerald-deep: #072421;
-  --emerald-soft: rgba(20, 84, 76, 0.1);
+  --emerald: #001F54;
+  --emerald-mid: #034078;
+  --emerald-bright: #1282A2;
+  --emerald-deep: #0A1128;
+  --emerald-soft: rgba(18, 130, 162, 0.10);
 
   --amber: #e2a246;
   --amber-deep: #c48426;
   --amber-soft: rgba(226, 162, 70, 0.16);
 
-  --champagne: #f6f1e7;
-  --stone: #ece7de;
-  --stone-deep: #ddd6c9;
-  --obsidian: #0d1112;
-  --obsidian-soft: #161d1e;
+  --champagne: #FEFCFB;
+  --stone: #e8eff3;
+  --stone-deep: #d4dde2;
+  --obsidian: #0A1128;
+  --obsidian-soft: #001F54;
 
   /* Typography — Roboto refined editorial hierarchy */
   --font-display: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;

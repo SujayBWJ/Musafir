@@ -23,7 +23,7 @@ const CAMERA_PRESETS: Record<
   Exclude<CameraPreset, 'zone'>,
   { position: [number, number, number]; target: [number, number, number] }
 > = {
-  overview: { position: [12.5, 22.0, 34.5], target: [0.2, 0.8, 0.2] },
+  overview: { position: [14.5, 22.0, 36.5], target: [0.3, 0.7, 0.1] },
   side: { position: [0.2, 5.2, 34.0], target: [0.4, 1.5, 0] },
   top: { position: [0.4, 38.0, 8.2], target: [0.4, 0.3, 0] },
   apron: { position: [22.5, 10.0, 15.5], target: [6.4, 1.6, -0.6] },
@@ -31,7 +31,7 @@ const CAMERA_PRESETS: Record<
 
 // Reusable color palette — rich sunlit architectural Indian terminal
 const PALETTE = {
-  studioBg: '#ecf1f0',
+  studioBg: '#f1efe9',
   plinthOuter: '#cfc9be',
   plinthInner: '#eae4d8',
   plinthTrim: '#b05633',
@@ -150,39 +150,6 @@ function useTerminalTextures() {
     ctx.globalAlpha = 1
   })
 
-  const legendStrip = useCanvasTexture(1024, 96, (ctx, w, h) => {
-    ctx.fillStyle = '#ddd7cb'
-    ctx.fillRect(0, 0, w, h)
-    ctx.fillStyle = '#b05633'
-    ctx.fillRect(0, 0, w, 5)
-    ctx.font = '700 20px "Plus Jakarta Sans", system-ui, sans-serif'
-    ctx.fillStyle = '#253a44'
-    ctx.textBaseline = 'middle'
-    const labels = [
-      '01 ARRIVAL',
-      '02 CHECK-IN',
-      '03 BAGGAGE',
-      '04 SECURITY',
-      '05 LOUNGE',
-      '06 GATE A4',
-    ]
-    const padX = 56
-    const usableW = w - padX * 2
-    const span = usableW / labels.length
-    labels.forEach((label, i) => {
-      const cx = padX + span * i + span / 2
-      ctx.textAlign = 'center'
-      ctx.fillText(label, cx, h / 2 + 2)
-      if (i < labels.length - 1) {
-        ctx.fillStyle = '#b05633'
-        ctx.beginPath()
-        ctx.arc(padX + span * (i + 1), h / 2 + 2, 4, 0, Math.PI * 2)
-        ctx.fill()
-        ctx.fillStyle = '#253a44'
-      }
-    })
-  })
-
   const departureBoard = useCanvasTexture(512, 256, (ctx, w, h) => {
     ctx.fillStyle = '#1b2d36'
     ctx.fillRect(0, 0, w, h)
@@ -294,7 +261,7 @@ function useTerminalTextures() {
     ctx.setLineDash([])
   })
 
-  return { terrazzo, legendStrip, departureBoard, entranceSign, checkInSign, gateSign, tarmacStencil }
+  return { terrazzo, departureBoard, entranceSign, checkInSign, gateSign, tarmacStencil }
 }
 
 // ---------- Stylized Foliage Tree ----------
@@ -1356,26 +1323,21 @@ function ZoneMarkers({
 
 // ---------- Base Architectural Plinth ----------
 
-function ArchitecturalPlinth({ textures }: { textures: ReturnType<typeof useTerminalTextures> }) {
+function ArchitecturalPlinth() {
   return (
     <group>
       {/* Heavy honed limestone base slab */}
       <RoundedBox args={[27.8, 0.86, 17.6]} radius={0.38} smoothness={4} position={[0.45, -0.36, 0]} receiveShadow castShadow>
-        <meshStandardMaterial color={PALETTE.plinthOuter} roughness={0.76} />
+        <meshStandardMaterial color={PALETTE.plinthOuter} roughness={0.78} />
       </RoundedBox>
       {/* Slightly recessed warm inner deck */}
       <RoundedBox args={[26.8, 0.16, 16.6]} radius={0.22} smoothness={3} position={[0.45, 0.04, 0]} receiveShadow>
-        <meshStandardMaterial color={PALETTE.plinthInner} roughness={0.7} />
+        <meshStandardMaterial color={PALETTE.plinthInner} roughness={0.72} />
       </RoundedBox>
-      {/* Hairline terracotta architectural accent band along front edge */}
-      <mesh position={[0.45, -0.05, 8.81]}>
-        <boxGeometry args={[26.6, 0.075, 0.04]} />
-        <meshStandardMaterial color={PALETTE.plinthTrim} roughness={0.5} />
-      </mesh>
-      {/* Subtle architectural stage legend printed along front bevel */}
-      <mesh position={[0.45, -0.44, 8.82]}>
-        <planeGeometry args={[22.0, 0.62]} />
-        <meshBasicMaterial map={textures.legendStrip} transparent opacity={0.95} />
+      {/* Hairline architectural accent band along front edge */}
+      <mesh position={[0.45, -0.1, 8.81]}>
+        <boxGeometry args={[26.2, 0.055, 0.03]} />
+        <meshStandardMaterial color={PALETTE.plinthTrim} roughness={0.48} />
       </mesh>
     </group>
   )
@@ -1395,14 +1357,14 @@ function AirportDiorama({
 >) {
   const textures = useTerminalTextures()
   const isCutaway = mode !== 'terminal'
-  const showMarkers = mode === 'zones' || mode === 'cutaway'
+  const showMarkers = mode === 'zones'
   const isJourney = mode === 'journey'
 
   const activeStage = AIRPORT_STAGES.find((s) => s.id === activeStageId) ?? AIRPORT_STAGES[0]
 
   return (
     <group>
-      <ArchitecturalPlinth textures={textures} />
+      <ArchitecturalPlinth />
       <ArrivalCurb paused={paused} />
       <TerminalStructure cutaway={isCutaway} textures={textures} />
       <CheckInZone textures={textures} />

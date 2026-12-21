@@ -25,14 +25,13 @@ const VIEW_PRESETS: { id: CameraPreset; label: string }[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'side', label: 'Side' },
   { id: 'top', label: 'Top' },
-  { id: 'zone', label: 'Zone' },
   { id: 'apron', label: 'Apron' },
 ]
 
 function BrandLogo() {
   return (
     <span className="studio-brand-icon" aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
         <path
           d="M3.5 16.5C8.5 16.5 12.2 12.2 20.5 6.5"
           stroke="currentColor"
@@ -46,7 +45,7 @@ function BrandLogo() {
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="5.5" cy="16.5" r="2" fill="#1282A2" />
+        <circle cx="5.5" cy="16.5" r="2" fill="#0d3b36" />
       </svg>
     </span>
   )
@@ -99,11 +98,11 @@ export function AirportExperience({
   const wheelCooldownRef = useRef(false)
   const touchStartYRef = useRef<number | null>(null)
 
-  const [mode, setMode] = useState<ExperienceMode>('zones')
-  const [cameraPreset, setCameraPreset] = useState<CameraPreset>('zone')
+  const [mode, setMode] = useState<ExperienceMode>('cutaway')
+  const [cameraPreset, setCameraPreset] = useState<CameraPreset>('overview')
   const [activeStageId, setActiveStageId] = useState<AirportStageId>('entrance')
   const [resetKey, setResetKey] = useState(0)
-  const [panelOpen, setPanelOpen] = useState(true)
+  const [panelOpen, setPanelOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [tipsOpen, setTipsOpen] = useState(false)
   const [selectedHub, setSelectedHub] = useState<'DEL' | 'BOM' | 'BLR'>('DEL')
@@ -236,11 +235,12 @@ export function AirportExperience({
 
   const handleModeChange = (nextMode: Exclude<ExperienceMode, 'journey'>) => {
     setMode(nextMode)
-    setPanelOpen(true)
     if (nextMode === 'terminal' || nextMode === 'cutaway') {
       setCameraPreset('overview')
+      setPanelOpen(false)
     } else if (nextMode === 'zones') {
       setCameraPreset('zone')
+      setPanelOpen(true)
     }
   }
 
@@ -323,128 +323,98 @@ export function AirportExperience({
           aria-label="Musafir home — reset view"
         >
           <BrandLogo />
-          <span className="studio-brand-text">
-            <strong>Musafir</strong>
-            <span>First-flight terminal guide</span>
-          </span>
+          <strong className="studio-brand-name">Musafir</strong>
         </a>
 
-        <div className="studio-topbar-right">
-          <button
-            type="button"
-            className="studio-search-btn"
-            aria-expanded={searchOpen}
-            onClick={() => {
-              if (onSearchRequest) {
-                onSearchRequest()
-                return
-              }
-              setTipsOpen(false)
-              setSearchOpen((open) => !open)
-            }}
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <line x1="20" y1="20" x2="16.2" y2="16.2" />
-            </svg>
-            <span>{searchOpen ? 'Close' : 'Search flights'}</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          className="studio-search-btn"
+          aria-expanded={searchOpen}
+          onClick={() => {
+            if (onSearchRequest) {
+              onSearchRequest()
+              return
+            }
+            setTipsOpen(false)
+            setSearchOpen((open) => !open)
+          }}
+        >
+          {searchOpen ? 'Close' : 'Search flights'}
+        </button>
       </header>
 
-      {/* Full-screen guided tour header with obvious Exit tour control */}
+      {/* Full-screen guided tour header — whisper-quiet progress dots + Exit */}
       {tourOpen && (
         <div className="tour-topbar">
-          <div className="tour-progress-wrap">
+          <div className="tour-progress-minimal">
             <span className="tour-step-badge tabular">
-              0{activeStage.index + 1} / 0{AIRPORT_STAGES.length}
+              {activeStage.index + 1} / {AIRPORT_STAGES.length}
             </span>
-            <div className="tour-stage-rail" role="tablist" aria-label="Airport tour stages">
+            <div className="tour-dot-rail" role="tablist" aria-label="Airport tour stages">
               {AIRPORT_STAGES.map((stage, idx) => (
                 <button
                   key={stage.id}
                   type="button"
                   role="tab"
                   aria-selected={stage.id === activeStageId}
-                  className={`tour-rail-btn${stage.id === activeStageId ? ' is-active' : ''}${idx < activeStage.index ? ' is-done' : ''}`}
+                  aria-label={`${idx + 1}. ${stage.shortLabel}`}
+                  title={stage.shortLabel}
+                  className={`tour-dot-btn${stage.id === activeStageId ? ' is-active' : ''}${idx < activeStage.index ? ' is-done' : ''}`}
                   onClick={() => handleSelectStage(stage.id)}
-                >
-                  <span className="tabular">0{idx + 1}</span>
-                  <span>{stage.shortLabel}</span>
-                </button>
+                />
               ))}
             </div>
+            <span className="tour-current-label">{activeStage.shortLabel}</span>
           </div>
 
           <button type="button" className="tour-exit-btn" onClick={exitGuidedTour}>
-            Exit tour
-            <span aria-hidden="true">×</span>
+            Exit <span aria-hidden="true">×</span>
           </button>
         </div>
       )}
 
-      {/* Subtle instruction bar when entering full-screen tour */}
-      {tourOpen && (
-        <div className={`tour-scroll-cue${hasScrolledInTour ? ' is-quiet' : ''}`} aria-live="polite">
-          <span>Scroll to walk through your airport journey.</span>
-        </div>
+      {/* Subtle plain scroll cue during full-screen tour */}
+      {tourOpen && !hasScrolledInTour && (
+        <p className="tour-scroll-cue" aria-live="polite">
+          Scroll to move between stages
+        </p>
       )}
 
-      {/* Explicit Guided-Tour Consent Card (only before user chooses in embedded layout) */}
+      {/* Lightweight non-blocking tour invitation strip so the 3D terminal stays visible */}
       {embedded && !consentDismissed && !tourOpen && (
-        <div className="tour-consent-overlay" role="region" aria-label="Airport guided tour invitation">
-          <div className="tour-consent-card">
-            <p className="tour-consent-eyebrow">Interactive 3D Terminal</p>
-            <h2>Want to take a guided tour of the airport?</h2>
-            <p>
-              Explore the six stages of your airport journey in an immersive, interactive experience.
-            </p>
-            <div className="tour-consent-actions">
-              <button type="button" className="tour-consent-primary" onClick={enterGuidedTour}>
-                Yes, take me on a tour
-              </button>
-              <button
-                type="button"
-                className="tour-consent-secondary"
-                onClick={() => {
-                  setConsentDismissed(true)
-                  setPanelOpen(true)
-                }}
-              >
-                I’ll explore on my own
-              </button>
-            </div>
+        <div className="tour-consent-strip" role="region" aria-label="Airport guided tour invitation">
+          <span className="tour-consent-copy">Take a guided walk through the terminal?</span>
+          <div className="tour-consent-actions">
+            <button type="button" className="tour-consent-primary" onClick={enterGuidedTour}>
+              Start tour
+            </button>
+            <button
+              type="button"
+              className="tour-consent-secondary"
+              onClick={() => {
+                setConsentDismissed(true)
+              }}
+            >
+              Explore
+            </button>
           </div>
         </div>
       )}
 
-      {/* Contextual Stage Guide Card (shown in tour mode or independent exploration) */}
+      {/* Minimal contextual stage note (only when user opens Guide, selects a zone, or tours) */}
       {(tourOpen || consentDismissed) && (panelOpen ? (
         <aside className="studio-guide-card" aria-label="Airport stage guide">
           <div className="guide-card-head">
-            <div className="guide-card-meta">
-              <span className="guide-step-num">
-                0{activeStage.index + 1} / 0{AIRPORT_STAGES.length}
-              </span>
-              <span
-                className={`guide-scope ${
-                  activeStage.scope === 'General guidance'
-                    ? 'is-general'
-                    : activeStage.scope === 'Airline-specific'
-                      ? 'is-airline'
-                      : 'is-airport'
-                }`}
-              >
-                {activeStage.scope}
-              </span>
-            </div>
+            <span className="guide-step-num tabular">
+              {activeStage.index + 1} / {AIRPORT_STAGES.length} · {activeStage.shortLabel}
+            </span>
             {!tourOpen && (
               <button
                 type="button"
                 className="guide-collapse-btn"
                 onClick={() => setPanelOpen(false)}
-                aria-label="Hide stage card"
-                title="Hide panel"
+                aria-label="Hide stage note"
+                title="Hide"
               >
                 ×
               </button>
@@ -452,51 +422,11 @@ export function AirportExperience({
           </div>
 
           <h2 className="guide-title">{activeStage.title}</h2>
-          <dl className="guide-facts">
-            <div>
-              <dt>Where you are</dt>
-              <dd>{activeStage.label}</dd>
-            </div>
-            <div>
-              <dt>What happens</dt>
-              <dd>{activeStage.summary}</dd>
-            </div>
-            <div>
-              <dt>What you need to do</dt>
-              <dd>{activeStage.youDo}</dd>
-            </div>
-            <div>
-              <dt>Next stage</dt>
-              <dd>
-                {upcoming
-                  ? `${upcoming.shortLabel} — ${activeStage.nextAction}`
-                  : activeStage.nextAction}
-              </dd>
-            </div>
-          </dl>
+          <p className="guide-body">{activeStage.youDo}</p>
 
-          {/* Direct clickable stage chips */}
-          {!tourOpen && (
-            <div className="guide-stage-chips" role="tablist" aria-label="Jump to stage">
-              {AIRPORT_STAGES.map((stage) => (
-                <button
-                  key={stage.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={stage.id === activeStageId}
-                  className={stage.id === activeStageId ? 'is-active' : ''}
-                  onClick={() => handleSelectStage(stage.id)}
-                >
-                  {stage.shortLabel}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Inline quick check when inspecting Security */}
+          {/* Compact inline tray check when inspecting Security */}
           {activeStageId === 'security' && (
             <div className="guide-tray-check">
-              <span className="guide-tray-label">Tray check:</span>
               <div className="guide-tray-pills">
                 {SECURITY_TRAY_ITEMS.slice(0, 4).map((item) => (
                   <button
@@ -520,19 +450,19 @@ export function AirportExperience({
               disabled={activeStage.index === 0}
               onClick={handlePrevStage}
             >
-              Previous
+              Back
             </button>
             <button type="button" className="guide-nav-primary" onClick={handleNextStage}>
               {upcoming
-                ? `Next: ${upcoming.shortLabel} →`
+                ? `${upcoming.shortLabel} →`
                 : tourOpen
-                  ? 'Finish tour'
-                  : 'Compare sample fares →'}
+                  ? 'Done'
+                  : 'Compare fares →'}
             </button>
           </div>
           {!tourOpen && embedded && (
             <button type="button" className="guide-tour-link" onClick={enterGuidedTour}>
-              Open full-screen guided tour ↗
+              Full-screen tour
             </button>
           )}
         </aside>
@@ -542,12 +472,12 @@ export function AirportExperience({
           className="studio-guide-reopen"
           onClick={() => {
             setPanelOpen(true)
+            setMode('zones')
             setCameraPreset('zone')
           }}
         >
           <span className="guide-reopen-dot" aria-hidden="true" />
-          <span>Show guide: {activeStage.shortLabel}</span>
-          <span aria-hidden="true">→</span>
+          <span>Guide</span>
         </button>
       ))}
 
@@ -646,17 +576,13 @@ export function AirportExperience({
           </div>
 
           <nav className="studio-view-bar" aria-label="Camera views">
-            <span className="view-bar-label">View</span>
             {VIEW_PRESETS.map((preset) => (
               <button
                 key={preset.id}
                 type="button"
                 className={cameraPreset === preset.id ? 'is-active' : ''}
                 aria-pressed={cameraPreset === preset.id}
-                onClick={() => {
-                  setCameraPreset(preset.id)
-                  if (preset.id === 'zone') setPanelOpen(true)
-                }}
+                onClick={() => setCameraPreset(preset.id)}
               >
                 {preset.label}
               </button>
@@ -666,7 +592,7 @@ export function AirportExperience({
               type="button"
               className="view-reset-btn"
               onClick={handleResetView}
-              title="Reset camera angle"
+              title="Reset view"
             >
               Reset
             </button>
@@ -674,7 +600,7 @@ export function AirportExperience({
         </div>
       )}
 
-      {/* Minimal footer metadata */}
+      {/* Quiet edge metadata */}
       {!tourOpen && consentDismissed && (
         <footer className="studio-footer">
           <button
@@ -685,11 +611,9 @@ export function AirportExperience({
               setTipsOpen((o) => !o)
             }}
           >
-            DEL · BOM · BLR airport notes
+            DEL · BOM · BLR
           </button>
-          <span className="studio-footer-hint">
-            Click any numbered location pin to explore · Drag to orbit
-          </span>
+          <span className="studio-footer-hint">Drag · Zoom · Explore</span>
         </footer>
       )}
 

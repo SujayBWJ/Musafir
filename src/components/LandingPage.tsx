@@ -6,6 +6,8 @@ import { AIRPORTS, formatINR } from '../domain/flights'
 import type { SearchQuery } from '../domain/flights'
 import { INITIAL_CHECKLIST } from '../data/journey'
 import { AirportExperience } from './AirportExperience'
+import { ChaptersAtmosphere, QuestionsAtmosphere, TrustAtmosphere } from './AirportAtmosphere'
+import { CustomCursor } from './CustomCursor'
 import { FlightSearchForm } from './FlightSearchForm'
 import { HeroAircraftBackdrop } from './HeroAircraft'
 import { useSampleBoard } from './ProductPreviews'
@@ -13,9 +15,8 @@ import { SearchResultsModal } from './SearchResultsModal'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const CHAPTER_LABELS = ['Discover', 'Compare', 'Book', 'Prepare']
+const CHAPTER_LABELS = ['Discover', 'Compare', 'Prepare', 'Navigate', 'Board']
 const BOOK_STEPS = ['Flight', 'ID check', 'Bags', 'Total', 'Confirm']
-const AIRPORT_PATH = ['Entrance', 'Check-in', 'Baggage', 'Security', 'Lounge', 'Gate']
 const DESK_KEY = 'musafir-desk'
 
 const QUESTION_LINES = [
@@ -88,7 +89,6 @@ export function LandingPage() {
   const [activeNav, setActiveNav] = useState<NavSection>('hero')
   const [activeChapter, setActiveChapter] = useState(0)
   const [pastHero, setPastHero] = useState(false)
-  const [heroStageLabel, setHeroStageLabel] = useState('Ready for departure')
   const [tourOpen, setTourOpen] = useState(false)
   const [footerHeight, setFooterHeight] = useState(460)
 
@@ -243,30 +243,23 @@ export function LandingPage() {
       const totalWords = Math.max(wordNodes.length, 1)
 
       const paintWords = (progress: number) => {
-        const litCount = progress * (totalWords + 4)
+        const litCount = progress * (totalWords + 8)
         wordNodes.forEach((word, index) => {
           word.classList.toggle('is-lit', index <= litCount)
+        })
+        gsap.utils.toArray<HTMLElement>('.q[data-reveal-line]', questions).forEach((line, index) => {
+          const threshold = index === 0 ? 0.08 : 0.14 + index * 0.115
+          line.classList.toggle('is-visible', progress >= threshold)
         })
       }
       paintWords(0.08)
 
       /* Entrance choreography on initial hero load */
-      gsap.from('.hero-copy > *', {
-        y: 28,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.1,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      })
-      gsap.from('.hero-bottom-bar', {
-        y: 20,
-        opacity: 0,
-        duration: 0.85,
-        delay: 0.25,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      })
+      const heroEntrance = gsap.timeline({ defaults: { ease: 'power3.out' } })
+      heroEntrance
+        .from('.nav-pill', { y: -18, opacity: 0, duration: 0.7 })
+        .from('.hero-copy h1 span', { y: 60, opacity: 0, duration: 0.9, stagger: 0.12 }, '-=0.35')
+        .from('.hero-ascent-stage', { opacity: 0, duration: 0.8, ease: 'power3.out', clearProps: 'opacity' }, '-=0.65')
 
       /* Live 3D card depth, tilt, inner parallax & step fill */
       const updateCards = (xOffset: number, distance: number) => {
@@ -299,7 +292,20 @@ export function LandingPage() {
         })
       }
 
+      let removeHeroPointer: (() => void) | null = null
       const ctx = gsap.context(() => {
+        if (!prefersReduced) {
+          const onPointerMove = (event: PointerEvent) => {
+            const rect = hero.getBoundingClientRect()
+            const x = gsap.utils.clamp(-1, 1, (event.clientX - rect.left) / rect.width * 2 - 1)
+            const y = gsap.utils.clamp(-1, 1, (event.clientY - rect.top) / rect.height * 2 - 1)
+            hero.style.setProperty('--pointer-x', x.toFixed(3))
+            hero.style.setProperty('--pointer-y', y.toFixed(3))
+          }
+          hero.addEventListener('pointermove', onPointerMove)
+          removeHeroPointer = () => hero.removeEventListener('pointermove', onPointerMove)
+        }
+
         /* Hero pill nav state switch */
         ScrollTrigger.create({
           start: 0,
@@ -326,31 +332,47 @@ export function LandingPage() {
             hero.style.setProperty('--hero-p', p.toFixed(4))
             const contract = gsap.utils.clamp(0, 1, (p - 0.72) / 0.28)
             hero.style.setProperty('--contract', contract.toFixed(4))
-            const nextLabel =
-              p < 0.28
-                ? 'Ready for departure'
-                : p < 0.68
-                  ? 'Takeoff & climb'
-                  : 'Cruising toward the terminal'
-            setHeroStageLabel((prev) => (prev === nextLabel ? prev : nextLabel))
+            const copyExit = gsap.utils.clamp(0, 1, p / 0.42)
+            gsap.set('.hero-copy', {
+              y: -38 * copyExit,
+              opacity: 1 - gsap.utils.clamp(0, 1, (copyExit - 0.28) / 0.72),
+            })
+            const planeY = 792 - gsap.utils.clamp(0, 1, p) * 702
+            const contrail = hero.querySelector<SVGPathElement>('.hero-contrail')
+            if (contrail) {
+              contrail.setAttribute('d', `M720 900 L720 ${planeY.toFixed(1)}`)
+            }
           },
         })
 
         /* Trust band staggered hairline reveal */
-        gsap.from('.trust-list > div', {
-          y: 26,
-          opacity: 0,
-          duration: 0.75,
-          stagger: 0.12,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.trust',
-            start: 'top 76%',
-            once: true,
+        const trustPoints = gsap.utils.toArray<HTMLElement>('.trust-list > div', root)
+        trustPoints.forEach((point, index) => {
+          gsap.set(point, { y: 0, opacity: index === 0 ? 1 : 0.14, scale: 1 })
+        })
+        ScrollTrigger.create({
+          trigger: '.trust',
+          start: 'top top',
+          end: '+=220%',
+          pin: true,
+          scrub: 0.25,
+          anticipatePin: 1,
+          onUpdate: (self) => {
+            trustPoints.forEach((point, index) => {
+              const active = gsap.utils.clamp(0, trustPoints.length - 1, self.progress * (trustPoints.length - 1))
+              const distance = index - active
+              const reveal = gsap.utils.clamp(0.12, 1, 1 - Math.abs(distance) * 0.88)
+              gsap.set(point, {
+                y: 5 * distance,
+                opacity: reveal,
+                scale: 1,
+              })
+              point.classList.toggle('is-current', Math.round(active) === index)
+              point.setAttribute('aria-hidden', Math.round(active) === index ? 'false' : 'true')
+            })
+            gsap.set('.trust-progress-fill', { scaleX: gsap.utils.clamp(0.1, 1, self.progress * 1.12) })
           },
         })
-
         /* Statement word-by-word reveal (#d6cfc3 → #0D1112, closing line in #0D3B36) */
         ScrollTrigger.create({
           trigger: questions,
@@ -380,7 +402,7 @@ export function LandingPage() {
             const travelled = self.progress * (distance + expandDist)
             const xOffset = Math.min(travelled, distance)
             const xRatio = distance > 0 ? xOffset / distance : 0
-            setActiveChapter(Math.min(3, Math.floor(xRatio * 3.99)))
+            setActiveChapter(Math.min(4, Math.floor(xRatio * 4.99)))
 
             gsap.set(track, { x: -xOffset })
             updateCards(xOffset, distance)
@@ -390,29 +412,56 @@ export function LandingPage() {
             const copy = prepareCard.querySelector('.chapter-copy')
             if (copy) {
               gsap.set(copy, {
-                opacity: 1 - gsap.utils.clamp(0, 1, expandP / 0.38),
-                y: -26 * expandP,
+                opacity: expandP < 0.72 ? 1 : gsap.utils.clamp(0, 1, (1 - expandP) / 0.28),
+                y: -12 * expandP,
               })
             }
             const prevCard = prepareCard.previousElementSibling
             if (prevCard) {
               gsap.set(prevCard, {
-                opacity: 1 - gsap.utils.clamp(0, 1, expandP / 0.34),
+                opacity: 1 - gsap.utils.clamp(0, 1, expandP / 0.52),
               })
             }
             gsap.set(prepareExpand, {
-              scale: 1 + expandP * 0.54,
-              opacity: 1 - gsap.utils.clamp(0, 1, (expandP - 0.65) / 0.35),
+              scale: 1 + expandP * 0.18,
+              opacity: expandP < 0.82 ? 1 : gsap.utils.clamp(0, 1, (1 - expandP) / 0.18),
             })
             gsap.set(prepareCard, {
-              scale: 1 + expandP * 0.24,
-              borderRadius: `${Math.round((1 - expandP) * 30)}px`,
+              scale: 1 + expandP * 0.12,
+              width: `${gsap.utils.clamp(88, 100, 88 + expandP * 12)}vw`,
+              height: `${gsap.utils.clamp(68, 100, 68 + expandP * 32)}vh`,
+              borderRadius: `${Math.round((1 - expandP) * 24)}px`,
             })
+            if (expandP > 0.86) {
+              gsap.set(prepareCard, {
+                position: 'fixed',
+                left: 0,
+                top: 0,
+                width: '100vw',
+                height: '100vh',
+                scale: 1,
+                borderRadius: 0,
+                zIndex: 20,
+              })
+              gsap.set(prepareExpand, { opacity: 0 })
+            } else {
+              gsap.set(prepareCard, { position: 'relative', left: 'auto', top: 'auto', scale: 1 + expandP * 0.12, zIndex: '' })
+            }
             chapters.style.setProperty('--expand-p', expandP.toFixed(4))
           },
         })
 
         /* Gentle arrival lift for the 3D airport section */
+        ScrollTrigger.create({
+          trigger: airport,
+          start: 'top 98%',
+          onEnter: () => {
+            gsap.set(prepareCard, { clearProps: 'position,left,top,width,height,scale,border-radius,z-index' })
+          },
+          onEnterBack: () => {
+            gsap.set(prepareCard, { clearProps: 'position,left,top,width,height,scale,border-radius,z-index' })
+          },
+        })
         gsap.fromTo(
           airport,
           { opacity: 0.94, scale: 0.985 },
@@ -459,6 +508,7 @@ export function LandingPage() {
       const refresh = () => ScrollTrigger.refresh()
       document.fonts?.ready.then(refresh)
       return () => {
+        removeHeroPointer?.()
         ctx.revert()
         root.classList.remove('is-scrub')
         root.style.removeProperty('--nav-p')
@@ -534,6 +584,7 @@ export function LandingPage() {
 
   return (
     <div className={`landing${tourOpen ? ' is-tour-active' : ''}`} ref={rootRef} data-past-hero={pastHero ? 'true' : 'false'}>
+      <CustomCursor />
       <a className="skip-link" href="#ready">
         Skip to preparation
       </a>
@@ -623,67 +674,74 @@ export function LandingPage() {
 
             <div className="hero-content">
               <div className="hero-copy">
-                <h1>Your first flight shouldn’t feel unfamiliar.</h1>
-                <p>
-                  Compare domestic fares honestly, understand every airport stage, and step into departure calm and ready.
-                </p>
-                <div className="hero-actions">
-                  <button type="button" className="go go-amber" onClick={openSearch}>
-                    Find your first flight
-                  </button>
-                  <button type="button" className="go-quiet go-quiet-light" onClick={() => scrollToId('airport')}>
-                    Explore the airport →
-                  </button>
-                </div>
+                <h1>
+                  <span>Your journey.</span>
+                  <span>Above the</span>
+                  <span>ordinary.</span>
+                </h1>
               </div>
 
-              {/* Grounded architectural bottom bar spanning full width (zero wasted space) */}
-              <div className="hero-bottom-bar">
-                <div className="hero-flight-status">
-                  <span className="hero-status-dot" aria-hidden="true" />
-                  <strong>{heroStageLabel}</strong>
-                </div>
-
-                <div className="hero-route-glance">
-                  <span>DEL → BOM</span>
-                  <span className="hero-glance-sep" aria-hidden="true" />
-                  <span>True payable from {formatINR(board.flex.truePerPaxPaise)}</span>
-                  <span className="hero-glance-sep" aria-hidden="true" />
-                  <span>6 domestic hubs</span>
-                </div>
-
-                <span className="hero-scroll-hint">Scroll to take off ↓</span>
+              <div className="hero-ascent-stage" aria-hidden="true">
+                <svg className="hero-ascent-art" viewBox="0 0 1440 900" preserveAspectRatio="none">
+                  <path
+                    className="hero-contrail"
+                    d="M720 900 L720 792"
+                    pathLength="1"
+                    fill="none"
+                    stroke="#FEFCFB"
+                    strokeWidth="8"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </svg>
+                <svg className="hero-ascending-plane" viewBox="0 0 120 120">
+                  <path
+                    d="M60 11 C53 11 51 20 51 35 L51 43 L19 58 C16 60 15 64 16 68 L52 60 L52 82 L38 91 C36 93 36 97 38 99 L53 94 L55 108 C56 113 59 116 60 116 C61 116 64 113 65 108 L67 94 L82 99 C84 97 84 93 82 91 L68 82 L68 60 L104 68 C105 64 104 60 101 58 L69 43 L69 35 C69 20 67 11 60 11 Z"
+                    fill="#FEFCFB"
+                  />
+                </svg>
               </div>
+
             </div>
           </div>
         </section>
 
         {/* ================= TRUST BAND ================= */}
         <section className="trust" id="trust">
+          <TrustAtmosphere />
           <div className="trust-copy">
-            <h2>What this version can actually do.</h2>
+            <span className="trust-kicker">Inside this experience</span>
+            <h2>Everything you need, before you take off.</h2>
             <p>
               Domestic routes among six Indian cities, sample fares with every rule written out, a simulated booking, and terminal notes where curated.
             </p>
+            <div className="trust-progress" aria-hidden="true">
+              <span className="trust-progress-fill" />
+            </div>
           </div>
           <dl className="trust-list">
             <div>
-              <dt>Airports</dt>
+              <dt>Search across real route options</dt>
               <dd>
                 Curated notes for {curated.map((airport) => `${airport.city} (${airport.code})`).join(', ')}. Search also covers{' '}
                 {general.map((airport) => `${airport.city} (${airport.code})`).join(', ')}, with general guidance only.
               </dd>
             </div>
             <div>
-              <dt>Fares</dt>
+              <dt>Compare the fare you actually pay</dt>
               <dd>
                 Airlines in the results are sample data. Each baggage, seat and cancellation rule is marked included, paid, or missing from the feed. Payable totals are computed in integer paise.
               </dd>
             </div>
             <div>
-              <dt>After you choose</dt>
+              <dt>Reach your gate feeling prepared</dt>
               <dd>
                 Booking is five guided steps ending in a simulated confirmation. No payment is taken and no ticket is issued. The checklist shares the same guidance as the 3D terminal.
+              </dd>
+            </div>
+            <div>
+              <dt>Navigate the airport with context</dt>
+              <dd>
+                Move through check-in, security and the gate with stage-specific guidance. Curated terminal notes help first-time flyers know what to look for next.
               </dd>
             </div>
           </dl>
@@ -691,15 +749,16 @@ export function LandingPage() {
 
         {/* ================= WORD-BY-WORD SCROLL REVEAL ================= */}
         <section className="questions" id="questions" ref={questionsRef} aria-label="Questions before a first flight">
+          <QuestionsAtmosphere />
           <div className="questions-sticky">
             <div className="questions-inner">
               {revealLines.map((line, index) =>
                 index === 0 ? (
-                  <h2 key={line.text} className="q q-lead">
+                  <h2 key={line.text} className="q q-lead" data-reveal-line={index}>
                     {line.nodes}
                   </h2>
                 ) : (
-                  <p key={line.text} className={`q${index === revealLines.length - 1 ? ' q-close' : ''}`}>
+                  <p key={line.text} className={`q${index === revealLines.length - 1 ? ' q-close' : ''}`} data-reveal-line={index}>
                     {line.nodes}
                   </p>
                 ),
@@ -711,6 +770,7 @@ export function LandingPage() {
         {/* ================= 3D ANIMATED HORIZONTAL CARDS ================= */}
         <section className="chapters" id="chapters" ref={chaptersRef}>
           <div className="chapters-pin">
+            <ChaptersAtmosphere />
             <div className="chapter-rail-progress" aria-hidden="true">
               <div className="chapter-rail-fill" />
             </div>
@@ -719,11 +779,16 @@ export function LandingPage() {
               {/* Card 01 — Discover */}
               <article className="chapter-card chapter-discover">
                 <div className="chapter-copy">
-                  <span className="chapter-index tabular">01 · Discover</span>
+                  <span className="chapter-index">Discover</span>
                   <h2>Find your way to the right flight.</h2>
                   <p>Search flights based on your journey.</p>
                 </div>
                 <div className="mini-ui mini-search">
+                  <div className="mini-traveler" aria-hidden="true">
+                    <span className="traveler-head" />
+                    <span className="traveler-body" />
+                    <span className="traveler-bag" />
+                  </div>
                   <div className="mini-search-row">
                     <div>
                       <span className="mini-label">From</span>
@@ -731,8 +796,11 @@ export function LandingPage() {
                     </div>
                     <div className="mini-route-arc" aria-hidden="true">
                       <span className="mini-route-dot" />
-                      <span className="mini-route-line" />
-                      <span className="mini-route-plane">▸</span>
+                      <span className="mini-route-track">
+                        <span className="mini-route-line" />
+                        <span className="mini-route-plane">▸</span>
+                      </span>
+                      <span className="mini-route-dest" />
                     </div>
                     <div>
                       <span className="mini-label">To</span>
@@ -753,7 +821,7 @@ export function LandingPage() {
               {/* Card 02 — Compare */}
               <article className="chapter-card chapter-compare">
                 <div className="chapter-copy">
-                  <span className="chapter-index tabular">02 · Compare</span>
+                  <span className="chapter-index">Compare</span>
                   <h2>Know what you’re paying for.</h2>
                   <p>Compare fares, baggage and conditions.</p>
                 </div>
@@ -776,9 +844,9 @@ export function LandingPage() {
               {/* Card 03 — Book (deep emerald card with live-filling 5-step progress) */}
               <article className="chapter-card chapter-book">
                 <div className="chapter-copy">
-                  <span className="chapter-index tabular">03 · Book</span>
-                  <h2>Book without the confusion.</h2>
-                  <p>Follow a guided booking process.</p>
+                  <span className="chapter-index">Prepare</span>
+                  <h2>Know exactly what to do next.</h2>
+                  <p>Prepare for the airport with a clear checklist.</p>
                 </div>
                 <div className="mini-ui mini-stepper">
                   <div className="mini-stepper-line" aria-hidden="true">
@@ -795,27 +863,59 @@ export function LandingPage() {
                 </div>
               </article>
 
-              {/* Card 04 — Prepare (expands seamlessly into the sunlit 3D airport) */}
-              <article className="chapter-card chapter-prepare" ref={prepareCardRef}>
+              {/* Card 04 — Navigate */}
+              <article className="chapter-card chapter-navigate">
                 <div className="chapter-copy">
-                  <span className="chapter-index tabular">04 · Prepare</span>
-                  <h2>Know what happens next.</h2>
-                  <p>Get ready for every airport stage.</p>
+                  <span className="chapter-index">Navigate</span>
+                  <h2>Move through the terminal with confidence.</h2>
+                  <p>Follow calm, visual guidance from entrance to gate.</p>
+                </div>
+                <div className="mini-ui terminal-map" aria-label="Terminal route preview">
+                  <div className="terminal-map-head">
+                    <span>Terminal 1</span>
+                    <strong>Gate 24</strong>
+                  </div>
+                  <div className="terminal-route">
+                    <span className="terminal-node">Entrance</span>
+                    <span className="terminal-line" />
+                    <span className="terminal-node">Security</span>
+                    <span className="terminal-line" />
+                    <span className="terminal-node terminal-node-active">Gate 24</span>
+                  </div>
+                  <div className="terminal-signs">
+                    <span>Gates 20–28</span>
+                    <span aria-hidden="true">→</span>
+                    <span>North Lounge</span>
+                  </div>
+                </div>
+              </article>
+
+              {/* Card 05 — Board (expands into the interactive 3D airport) */}
+              <article className="chapter-card chapter-board" ref={prepareCardRef}>
+                <div className="chapter-copy">
+                  <span className="chapter-index">Board</span>
+                  <h2>Take off feeling ready.</h2>
+                  <p>Keep every detail together, all the way to the gate.</p>
                 </div>
                 <div className="prepare-portal-visual" ref={prepareExpandRef}>
-                  <div className="portal-arch">
-                    <span className="portal-arch-label">Entering the interactive 3D terminal</span>
-                    <div className="portal-stage-line">
-                      {AIRPORT_PATH.map((stage, idx) => (
-                        <span
-                          key={stage}
-                          className="portal-stage-chip"
-                          style={{ ['--chip-i' as string]: idx }}
-                        >
-                          <em className="tabular">0{idx + 1}</em>
-                          {stage}
-                        </span>
-                      ))}
+                  <div className="boarding-pass" aria-label="Musafir boarding pass preview">
+                    <div className="boarding-pass-main">
+                      <span className="boarding-airline">Musafir · 6E 204</span>
+                      <div className="boarding-route">
+                        <strong>DEL</strong>
+                        <span aria-hidden="true">→</span>
+                        <strong>BOM</strong>
+                      </div>
+                      <div className="boarding-meta">
+                        <span><small>Gate</small>24</span>
+                        <span><small>Seat</small>12A</span>
+                        <span><small>Boards</small>18:20</span>
+                      </div>
+                    </div>
+                    <div className="boarding-pass-stub" aria-hidden="true">
+                      <span>DEL</span>
+                      <div className="boarding-barcode" />
+                      <span>12A</span>
                     </div>
                   </div>
                 </div>
